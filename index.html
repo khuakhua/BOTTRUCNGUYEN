@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trúc Nguyên Travel — Trợ Lý AI & Cổng Vận Hành Chuẩn Mực 24/7</title>
+  <meta name="description" content="Cổng Vận Hành & Trợ Lý AI CSKH 24/7 - Công ty TNHH Thương mại Du lịch Quốc tế Trúc Nguyên. Chính phục thế giới theo thiết kế của bạn." />
+  <meta name="theme-color" content="#1b365d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">TN</div>
+        <div>
+          <h1>CÔNG TY DU LỊCH QUỐC TẾ TRÚC NGUYÊN</h1>
+          <p class="slogan">Chính phục thế giới theo thiết kế của bạn • Master SOP v3.1</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill"><span class="dot"></span> AI Bot 24/7 Sẵn Sàng</span>
+        <button class="btn btn-outline" onclick="openApiModal()">⚙️ Cấu hình AI Key</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container workspace">
+    <!-- Left Navigation Tabs -->
+    <nav class="side-nav">
+      <button class="nav-item active" data-tab="tab-chat" onclick="switchTab('tab-chat', this)">
+        <span class="icon">🤖</span>
+        <div>
+          <strong>Trợ Lý AI Bot 24/7</strong>
+          <small>Tư vấn khách & Chống chèo kéo</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="tab-sop" onclick="switchTab('tab-sop', this)">
+        <span class="icon">📚</span>
+        <div>
+          <strong>Thư Viện 28 Mẫu SOP</strong>
+          <small>Tra cứu, điền biến & Copy nhanh</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="tab-auto" onclick="switchTab('tab-auto', this)">
+        <span class="icon">⚡</span>
+        <div>
+          <strong>Kiến Trúc Tự Động 365</strong>
+          <small>5 Tầng thời gian & Ngắt an toàn</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="tab-rules" onclick="switchTab('tab-rules', this)">
+        <span class="icon">🛡️</span>
+        <div>
+          <strong>Quy Tắc 5 Không – 5 Luôn</strong>
+          <small>Pháp lý, Tài chính & Chuẩn mực</small>
+        </div>
+      </button>
+
+      <div class="company-card">
+        <h4>Thông tin Pháp nhân</h4>
+        <p><strong>MST:</strong> 0312660611</p>
+        <p><strong>Đ/c:</strong> 227 Phan Đình Phùng, P. Trấn Biên, TP. Biên Hòa, Đồng Nai</p>
+        <p><strong>Hotline:</strong><br/>
+          <a href="tel:0911972727" class="phone-link">📞 0911 972 727</a><br/>
+          <a href="tel:+84975831268" class="phone-link">📞 +84 97 5831268</a><br/>
+          <a href="tel:0911092728" class="phone-link">📞 0911 092 728</a>
+        </p>
+        <div class="quick-zalo-links">
+          <a href="https://zalo.me/0911972727" target="_blank" class="zalo-btn">💬 Zalo 0911 972 727</a>
+          <a href="https://zalo.me/0911092728" target="_blank" class="zalo-btn">💬 Zalo 0911 092 728</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Tab 1: AI Chatbot Live Simulator & Assistant -->
+    <section id="tab-chat" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Trợ Lý AI Bot Trúc Nguyên (Chuẩn Master SOP v3.1)</h2>
+          <p>Dán tin nhắn của khách hàng vào bên dưới hoặc chọn tình huống mẫu — Bot tự động nhận diện Tag, áp dụng quy tắc 5 Không – 5 Luôn và kích hoạt cảnh báo nếu chạm chốt chặn rủi ro.</p>
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="clearChat()">Làm mới hội thoại</button>
+      </div>
+
+      <!-- Quick Test Chips -->
+      <div class="quick-chips">
+        <span>Thử nhanh tình huống:</span>
+        <button class="chip" onclick="sendPreset('Nay vé máy bay bao nhiêu từ SGN đi KHH?')">✈️ Hỏi vé SGN – KHH</button>
+        <button class="chip" onclick="sendPreset('Cho chị hỏi thủ tục xin visa du lịch Nhật Bản cần giấy tờ gì?')">🛂 Hỏi hồ sơ Visa Nhật</button>
+        <button class="chip" onclick="sendPreset('Sao giá tour bên em cao hơn bên kia 1 triệu vậy?')">💬 Chê giá cao</button>
+        <button class="chip" onclick="sendPreset('Tôi rất bức xúc vì chuyến bay bị delay, yêu cầu bồi thường ngay!')">🚨 Khách bức xúc (Ngắt an toàn)</button>
+        <button class="chip" onclick="sendPreset('Công ty anh muốn đặt tour đoàn 45 người đi Đà Nẵng tháng tới, báo giá giúp anh.')">🏢 Khách đoàn B2B</button>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="msg bot">
+          <div class="msg-meta">Trợ lý AI Trúc Nguyên • Tự động 24/7 <span class="tag-badge">#SẴN_SÀNG</span></div>
+          <div class="msg-bubble">
+            Dạ chào anh/chị! Em là trợ lý AI vận hành của <strong>Công ty Du lịch Quốc tế Trúc Nguyên</strong>.<br/><br/>
+            Anh/chị có thể nhập câu hỏi như một khách hàng thực tế, hoặc dán tin nhắn khách vừa gửi để em tự động phân loại nghiệp vụ và soạn câu trả lời chuẩn mực (lịch sự, minh bạch, tuyệt đối không thúc ép hay chèo kéo) nhé ạ!
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="userInput" placeholder="Nhập câu hỏi của khách hàng (VD: Vé SGN đi KHH giá sao em? / Hồ sơ visa Đài Loan...)..." onkeydown="if(event.key==='Enter') handleSend()" />
+        <button class="btn btn-primary" onclick="handleSend()">Gửi & Xử lý</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: 28 SOP Templates Library -->
+    <section id="tab-sop" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Thư Viện 28 Mẫu Kịch Bản Chuẩn Mực (Cắm-và-Chạy)</h2>
+          <p>Tìm kiếm theo từ khóa, mã phím tắt (<code>/vs-hoso</code>, <code>/tt-huongdan</code>...) hoặc lọc theo nhóm nghiệp vụ và bấm sao chép ngay.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="sopSearch" placeholder="🔍 Tìm theo mã (/bg-thamkhao), tên mẫu hoặc từ khóa..." oninput="renderTemplates()" />
+        <select id="sopGroupFilter" onchange="renderTemplates()">
+          <option value="ALL">Tất cả 5 nhóm nghiệp vụ (28 mẫu)</option>
+          <option value="Tiếp nhận & Báo giá">Nhóm 1: Tiếp nhận & Báo giá (06 mẫu)</option>
+          <option value="Thanh toán & VAT">Nhóm 2: Thanh toán & VAT (03 mẫu)</option>
+          <option value="Nghiệp vụ Chuyên môn">Nhóm 3: Visa, Vé, Logistics & Hoàn/Hủy (08 mẫu)</option>
+          <option value="Vận hành & Sự cố">Nhóm 4: Vận hành & Xử lý sự cố (06 mẫu)</option>
+          <option value="Hậu mãi & Đối tác">Nhóm 5: Hậu mãi, Tri ân & Đối tác B2B (05 mẫu)</option>
+        </select>
+      </div>
+
+      <div id="templateGrid" class="template-grid"></div>
+    </section>
+
+    <!-- Tab 3: 5-Layer Automation Architecture -->
+    <section id="tab-auto" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Kiến Trúc Tự Động Hóa 5 Tầng Thời Gian (24/7/365)</h2>
+          <p>Sơ đồ vận hành doanh nghiệp tự động 1 người điều hành — kết nối trực tiếp với n8n, Make.com, Zalo OA và Telegram.</p>
+        </div>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="layer-card">
+          <div class="layer-time">1. TỪNG PHÚT (Real-time 15–30s)</div>
+          <h3>Phản hồi & Bóc tách OCR</h3>
+          <ul>
+            <li>AI đọc hiểu ngữ cảnh, gắn nhãn Tag (<code>#INTAKE</code>, <code>#VISA</code>, <code>#VE</code>, <code>#HOANHUY</code>, <code>#SUCO</code>).</li>
+            <li>Tự động điền biến số vào 28 Mẫu Kịch Bản để trả lời khách ngay lập tức.</li>
+            <li>Quét OCR ảnh Hộ chiếu/CCCD, lưu CRM và cảnh báo nếu hạn hộ chiếu dưới 6 tháng.</li>
+          </ul>
+        </div>
+        <div class="layer-card">
+          <div class="layer-time">2. TỪNG GIỜ (Hourly Cron)</div>
+          <h3>Giám sát Time-limit & Dòng tiền</h3>
+          <ul>
+            <li>Quét mã giữ chỗ sắp hết hạn: Nhắc nhẹ khách trước 3h & 1h, đồng thời báo Telegram Chủ.</li>
+            <li>Webhook Ngân hàng: Khớp tiền chuyển khoản tự động, đổi trạng thái đơn, gửi <code>/tt-xacnhan</code>.</li>
+            <li>Theo dõi biến động lịch bay & thời tiết để kích hoạt <code>/sc-xuly</code> sớm.</li>
+          </ul>
+        </div>
+        <div class="layer-card">
+          <div class="layer-time">3. TỪNG NGÀY (08:00 • 09:00 • 20:00)</div>
+          <h3>Chăm sóc Hành trình & Báo cáo Tối</h3>
+          <ul>
+            <li><strong>08:00:</strong> Gửi nhắc lịch T-48h (<code>/nl-truocbay</code>), voucher T-24h, cảm ơn T+1 (<code>/hm-camon</code>).</li>
+            <li><strong>09:00:</strong> Gửi duy nhất 01 tin hỏi thăm nhẹ sau 36–48h (<code>/bg-hoitham</code>).</li>
+            <li><strong>20:00:</strong> Gửi Báo cáo Điều hành Tổng hợp (Doanh thu, Lợi nhuận ròng, Khách bay 48h tới).</li>
+          </ul>
+        </div>
+        <div class="layer-card">
+          <div class="layer-time">4. TỪNG THÁNG (Ngày 01 & Cuối tháng)</div>
+          <h3>Kế toán 3 Bên & Nuôi dưỡng Tệp</h3>
+          <ul>
+            <li>Đối soát 3 bên (Thu – Chi – Booking), tách bạch doanh thu dịch vụ & khoản thu hộ/chi hộ.</li>
+            <li>Xuất báo cáo Unit Economics (tỷ trọng lợi nhuận từng mảng).</li>
+            <li>Gửi chúc mừng sinh nhật (<code>/cs-giatri</code>) & nhắc gia hạn hộ chiếu còn dưới 8 tháng.</li>
+          </ul>
+        </div>
+        <div class="layer-card">
+          <div class="layer-time">5. TỪNG NĂM (31/12 Hằng năm)</div>
+          <h3>Bảo mật PDPA & Nâng hạng VIP</h3>
+          <ul>
+            <li>Nén, mã hóa lưu trữ lạnh hồ sơ năm cũ và xóa ảnh CCCD/Hộ chiếu tạm trên kênh chat.</li>
+            <li>Tự động nâng hạng khách hàng đạt ngưỡng lên VIP / Thân thiết Trúc Nguyên.</li>
+            <li>Nạp lịch nghỉ lễ quốc tế & mùa cao điểm năm mới vào bộ nhớ AI.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="circuit-box">
+        <h3>🚨 05 Chốt Chặn Ngắt An Toàn (Human-in-the-Loop — Báo động Telegram trong 10 giây)</h3>
+        <ol>
+          <li><strong>Cảm xúc tiêu cực / Khủng hoảng:</strong> Khách bức xúc, dọa đánh giá xấu -> Kích hoạt <code>/kc-khunghoang</code> & chuyển Quản lý gọi trực tiếp.</li>
+          <li><strong>Giao dịch B2B / Đoàn thể / Giá trị lớn:</strong> Đoàn MICE, hợp đồng công ty -> Thu thập qua <code>/b2b-baogia</code> & chuyển Chủ duyệt giá gốc.</li>
+          <li><strong>Yêu cầu ngoại lệ / Sai quy định:</strong> Xin hoàn vé không hoàn hủy, đổi sát giờ bay -> Tạm giữ luồng chờ duyệt.</li>
+          <li><strong>Từ chối Visa hoặc Sự cố khẩn cấp tại sân bay:</strong> Bắt buộc 01 chạm duyệt (1-Click Approve) trước khi gửi <code>/vs-ketqua</code> hoặc <code>/kc-hotro</code>.</li>
+          <li><strong>Lệnh chi tiền ra khỏi tài khoản công ty:</strong> Xác thực sinh trắc học cuối cùng bởi Chủ doanh nghiệp.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Tab 4: 5 Nos - 5 Always & Governance -->
+    <section id="tab-rules" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Quy Tắc Ứng Xử "5 Không – 5 Luôn" & Quản Trị 360°</h2>
+          <p>Tiêu chuẩn bắt buộc cho cả hệ thống AI tự động lẫn nhân sự đại diện Công ty Du lịch Quốc tế Trúc Nguyên.</p>
+        </div>
+      </div>
+
+      <div class="rules-columns">
+        <div class="rule-card no-card">
+          <h3>🚫 5 KHÔNG (Nghiêm cấm tuyệt đối)</h3>
+          <ul>
+            <li><strong>1. Không tạo áp lực giả:</strong> Cấm dùng các câu "chốt ngay kẻo hết", "chỉ còn 1 suất cuối", "mai tăng giá".</li>
+            <li><strong>2. Không giục giã dồn dập:</strong> Tối đa 01 tin hỏi thăm nhẹ sau 36–48h nếu khách chưa phản hồi.</li>
+            <li><strong>3. Không đổ lỗi bên thứ ba:</strong> Không đổ lỗi cho hãng bay, khách sạn hay thời tiết; luôn điều phối giải pháp.</li>
+            <li><strong>4. Không báo giá mập mờ:</strong> Không che giấu phụ thu, thuế phí rồi mới liệt kê sau khi khách đồng ý.</li>
+            <li><strong>5. Không ngôn ngữ cộc lốc:</strong> Không nói tắt, dùng tiếng lóng hoặc tin nhắn thiếu chủ ngữ – vị ngữ.</li>
+          </ul>
+        </div>
+        <div class="rule-card always-card">
+          <h3>✅ 5 LUÔN (Chuẩn mực phục vụ)</h3>
+          <ul>
+            <li><strong>1. Luôn xác nhận lại thông tin:</strong> Nhắc lại nhu cầu khách vừa nêu để thể hiện sự lắng nghe kỹ lưỡng.</li>
+            <li><strong>2. Luôn minh bạch điều kiện:</strong> Nêu rõ điều kiện hoàn/hủy, time-limit xuất vé, tỷ giá và phụ thu từ đầu.</li>
+            <li><strong>3. Luôn gửi định dạng dễ lưu:</strong> Đính kèm PDF, hình ảnh rõ nét, link Google Maps thay vì văn bản quá dài.</li>
+            <li><strong>4. Luôn kết thúc bằng câu mở:</strong> Trao quyền chủ động lựa chọn cho khách, không ép chốt đơn.</li>
+            <li><strong>5. Luôn giữ giọng văn điềm đạm:</strong> Ấm áp, lịch thiệp và nhân văn ngay cả khi khách hàng đang bức xúc.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="governance-grid">
+        <div class="gov-item">
+          <h4>⚖️ Bảo vệ Pháp lý</h4>
+          <p>Không hứa thay bên thứ ba. Visa chỉ xác nhận hồ sơ đạt tiêu chí yêu cầu; quyết định cuối cùng thuộc Lãnh sự quán. Nhận phòng sớm phụ thuộc tình trạng thực tế.</p>
+        </div>
+        <div class="gov-item">
+          <h4>💰 Quản trị Tài chính (CFO)</h4>
+          <p>Nguyên tắc <strong>Tiền về trước – Xuất dịch vụ sau</strong>. Khóa hiệu lực báo giá & tỷ giá. Tách bạch thu hộ/chi hộ. Hoàn tiền về đúng tài khoản chính chủ ban đầu.</p>
+        </div>
+        <div class="gov-item">
+          <h4>🔒 Bảo mật Dữ liệu (PDPA)</h4>
+          <p>100% dữ liệu & tài khoản nhận tiền thuộc định danh Công ty Du lịch Quốc tế Trúc Nguyên. Ảnh hộ chiếu/CCCD lưu phân quyền mã hóa, xóa khỏi kênh chat sau dịch vụ.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Smart Placeholder Filler Modal -->
+  <div id="fillerModal" class="modal hidden">
+    <div class="modal-content modal-lg">
+      <div class="modal-head-row">
+        <h3 id="fillerTitle">✍️ Điền Nhanh Thông Tin Khách Hàng</h3>
+        <span id="fillerCodeBadge" class="tpl-code">/code</span>
+      </div>
+      <p>Điền các thông tin bên dưới để tự động thay thế vào dấu ngoặc vuông <code>[...]</code>, sau đó bấm <strong>Sao chép & Gửi khách</strong>:</p>
+      <div id="fillerFields" class="filler-grid"></div>
+      <label>Xem trước nội dung tin nhắn hoàn chỉnh:</label>
+      <textarea id="fillerPreview" rows="8" class="preview-textarea"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeFillerModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="copyFilledMessage()">📋 Sao chép tin nhắn hoàn chỉnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Key Configuration Modal -->
+  <div id="apiModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>⚙️ Kết Nối AI Thật (Tùy chọn)</h3>
+      <p>Mặc định trang web đã tích hợp sẵn <strong>Bộ máy Nhận diện Thông minh Offline (28 Mẫu SOP)</strong> chạy ngay không cần API Key. Nếu muốn kết nối trực tiếp <strong>OpenAI (GPT-4o-mini)</strong> hoặc <strong>Google Gemini</strong> để AI tự viết biến thể linh hoạt hơn, anh có thể dán API Key bên dưới (chỉ lưu trên trình duyệt của anh):</p>
+      <label>Chọn nhà cung cấp AI:</label>
+      <select id="aiProvider">
+        <option value="local">Chế độ Chuẩn SOP Offline (Miễn phí - Không cần Key)</option>
+        <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+        <option value="openai">OpenAI API (gpt-4o-mini)</option>
+      </select>
+      <label>API Key (Nếu chọn Gemini hoặc OpenAI):</label>
+      <input type="password" id="aiApiKey" placeholder="Dán mã API Key vào đây..." />
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeApiModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="saveApiConfig()">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Đã sao chép mẫu tin nhắn vào bộ nhớ tạm!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
